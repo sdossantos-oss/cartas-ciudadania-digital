@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cartas de Ciudadanía Digital</title>
+
+<style>
+body{
+font-family: Arial;
+background:#eef3fb;
+text-align:center;
+}
+
+h1{
+color:#234aa0;
+}
+
+button{
+padding:14px 25px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:8px;
+background:#234aa0;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a3673;
+}
+
+.carta{
+margin:30px auto;
+padding:25px;
+max-width:650px;
+background:white;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:left;
+}
+
+.opcion{
+margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎴 Cartas de Ciudadanía Digital</h1>
+
+<button onclick="sacarCarta()">Sacar carta</button>
+<button onclick="reiniciar()">Reiniciar mazo</button>
+
+<div id="carta" class="carta">
+Presioná "Sacar carta" para comenzar.
+</div>
+
+<script>
+
+let cartas = [
+
+{
+pregunta:"Estás jugando online y alguien te pide tu número de teléfono.",
+opciones:[
+"A) Se lo das para poder seguir jugando.",
+"B) Le decís que no compartís datos personales.",
+"C) Le preguntás primero quién es."
+]
+},
+
+{
+pregunta:"Un compañero publica una foto tuya en redes sin preguntarte.",
+opciones:[
+"A) Le pedís que la elimine.",
+"B) No decís nada.",
+"C) Comentás en la foto que no te gustó que la subiera."
+]
+},
+
+{
+pregunta:"En un grupo de chat alguien empieza a burlarse de otro compañero.",
+opciones:[
+"A) Te reís y seguís la conversación.",
+"B) No participás.",
+"C) Decís que no está bueno burlarse."
+]
+},
+
+{
+pregunta:"Te llega un mensaje diciendo que ganaste un premio si completás tus datos.",
+opciones:[
+"A) Completás el formulario.",
+"B) Lo ignorás.",
+"C) Le preguntás a un adulto si es confiable."
+]
+},
+
+{
+pregunta:"Un desconocido quiere seguirte en una red social.",
+opciones:[
+"A) Lo aceptás.",
+"B) Revisás su perfil primero.",
+"C) No lo aceptás."
+]
+},
+
+{
+pregunta:"Estás usando el WiFi público de un shopping.",
+opciones:[
+"A) Entrás a todas tus cuentas.",
+"B) Solo mirás videos o páginas.",
+"C) Preferís no usarlo."
+]
+},
+
+{
+pregunta:"Un amigo comparte una noticia impactante en el grupo.",
+opciones:[
+"A) La reenviás enseguida.",
+"B) Buscás si aparece en otros sitios.",
+"C) No la compartís."
+]
+},
+
+{
+pregunta:"Un compañero sube un meme burlándose de otro estudiante.",
+opciones:[
+"A) Le das like.",
+"B) Lo ignorás.",
+"C) Le decís que puede lastimar a otros."
+]
+},
+
+{
+pregunta:"Publicaste una foto y casi nadie reaccionó.",
+opciones:[
+"A) La borrás.",
+"B) No te importa mucho.",
+"C) Subís otra enseguida."
+]
+},
+
+{
+pregunta:"Una app te pide acceso a tu ubicación y contactos.",
+opciones:[
+"A) Aceptás todo sin mirar.",
+"B) Revisás qué permisos pide.",
+"C) Solo aceptás lo necesario."
+]
+},
+
+{
+pregunta:"Un amigo pasa mucho tiempo mirando el celular cuando están juntos.",
+opciones:[
+"A) Hacés lo mismo.",
+"B) No decís nada.",
+"C) Le proponés dejar los celulares un rato."
+]
+},
+
+{
+pregunta:"Un video que recibís parece humillar a alguien.",
+opciones:[
+"A) Lo reenviás.",
+"B) Lo borrás.",
+"C) Avisás que no está bien compartirlo."
+]
+},
+
+{
+pregunta:"Estás jugando y alguien empieza a insultar.",
+opciones:[
+"A) Respondés insultando.",
+"B) Ignorás o bloqueás.",
+"C) Reportás al jugador."
+]
+},
+
+{
+pregunta:"Tu amigo quiere tu contraseña para entrar a tu cuenta.",
+opciones:[
+"A) Se la das.",
+"B) Le decís que no compartís contraseñas.",
+"C) Cambiás la contraseña después."
+]
+},
+
+{
+pregunta:"Vas a subir una foto donde aparecen varios amigos.",
+opciones:[
+"A) La subís sin preguntar.",
+"B) Les preguntás si están de acuerdo.",
+"C) Mejor no la subís."
+]
+},
+
+{
+pregunta:"Estás estudiando y el celular no para de notificar.",
+opciones:[
+"A) Lo mirás todo el tiempo.",
+"B) Lo silenciás.",
+"C) Lo dejás en otra habitación."
+]
+},
+
+{
+pregunta:"Una noticia dice algo increíble sobre un famoso.",
+opciones:[
+"A) La compartís.",
+"B) Buscás confirmar la información.",
+"C) Pensás que puede ser falsa."
+]
+},
+
+{
+pregunta:"Te agregan a un grupo donde comparten contenido incómodo.",
+opciones:[
+"A) Te quedás igual.",
+"B) Salís del grupo.",
+"C) Avisás a un adulto."
+]
+},
+
+{
+pregunta:"Querés descargar un juego nuevo.",
+opciones:[
+"A) Lo descargás sin mirar.",
+"B) Revisás comentarios.",
+"C) Mirás qué permisos pide."
+]
+},
+
+{
+pregunta:"Un compañero te pide ayuda porque alguien lo molesta online.",
+opciones:[
+"A) Le decís que lo ignore.",
+"B) Lo ayudás a bloquearlo.",
+"C) Le sugerís hablar con un adulto."
+]
+}
+
+];
+
+let mazo = [];
+
+function reiniciar(){
+mazo = [...cartas];
+document.getElementById("carta").innerHTML = "Mazo reiniciado. Cartas: "+mazo.length;
+}
+
+function sacarCarta(){
+
+if(mazo.length === 0){
+document.getElementById("carta").innerHTML="🎉 Ya salieron todas las cartas.";
+return;
+}
+
+let i = Math.floor(Math.random()*mazo.length);
+let carta = mazo.splice(i,1)[0];
+
+let html="<h3>"+carta.pregunta+"</h3>";
+
+carta.opciones.forEach(o=>{
+html+="<div class='opcion'>"+o+"</div>";
+});
+
+html+="<br><b>Cartas restantes:</b> "+mazo.length;
+
+document.getElementById("carta").innerHTML=html;
+
+}
+
+reiniciar();
+
+</script>
+
+</body>
+</html>
